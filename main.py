@@ -12,8 +12,12 @@ LINE = (
 
 
 def main() -> None:
+    # Gate checks, mirroring RULES.txt: UTF-8 text of 1-150 characters,
+    # a single English sentence of at most 20 words.
     assert 1 <= len(LINE) <= 150, "entry must be 1-150 characters"
     assert len(LINE.split()) <= 20, "entry must be at most 20 words"
+    assert LINE.endswith("."), "entry must be one complete sentence"
+    assert LINE.count(".") == 1, "entry must be a single sentence"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
